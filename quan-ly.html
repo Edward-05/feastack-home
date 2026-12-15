@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quản lý đối tác · Feastack</title>
+<link rel="icon" href="logos/feastack.svg">
+<style>
+  :root{--red:#c43c34;--red2:#e2554b;--ink:#1b2430;--muted:#66717d;--line:#e6e1d6;--bg:#f7f4ee;--dark:#0f1720}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit}
+  header{background:var(--dark);color:#f4f1ea}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .top{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;text-decoration:none}
+  .brand img{width:34px;height:34px}
+  .brand small{font-weight:500;color:#a9b4c0;font-size:14px;margin-left:6px}
+  .top a.back{color:#a9b4c0;text-decoration:none;font-size:14px}
+  h1{font-size:26px;margin:32px 0 6px}
+  .sub{color:var(--muted);margin-bottom:24px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .kpi b{display:block;font-size:26px}
+  .kpi span{color:var(--muted);font-size:13px}
+  .partner{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:22px;overflow:hidden}
+  .p-head{display:flex;gap:14px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .p-logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;overflow:hidden;flex:none}
+  .p-logo img{width:100%;height:100%;object-fit:cover}
+  .p-head h2{font-size:18px}
+  .p-head p{color:var(--muted);font-size:14px}
+  .badge{margin-left:auto;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e5f4ea;color:#23663f}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:12px 20px;border-bottom:1px solid #f0ece3;vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#fbfaf7}
+  tr:last-child td{border-bottom:none}
+  .app{font-weight:700}
+  .note{color:var(--muted);font-size:13px;margin-top:2px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:13px;padding:6px 12px;border-radius:8px;margin:0 6px 6px 0;white-space:nowrap}
+  .btn.open{background:var(--red);color:#fff}
+  .btn.gh{background:#24292f;color:#fff}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn.off{background:#f1eee8;color:#9a9284;cursor:default}
+  .hint{background:#fff8e6;border:1px solid #f3dfae;border-radius:12px;padding:14px 16px;font-size:14px;margin:8px 0 40px}
+  .hint code{background:#fff;border:1px solid #eee;border-radius:4px;padding:1px 5px}
+  @media (max-width:760px){ thead{display:none} tr,td{display:block} td{padding:8px 20px} tr{border-bottom:1px solid #f0ece3;padding:8px 0} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="index.html"><img src="logos/feastack.svg" alt="">Feastack<small>Quản lý đối tác</small></a>
+    <a class="back" href="index.html">← Về trang chủ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Bảng quản lý đối tác</h1>
+  <p class="sub">Ứng dụng của từng đối tác, địa chỉ đang chạy trên tên miền Feastack và mã nguồn trên GitHub.</p>
+
+  <div class="kpis" id="kpis"></div>
+  <div id="list"></div>
+
+  <div class="hint">
+    <b>Thêm đối tác mới:</b> sửa file <code>partners.js</code> trong repo GitHub của trang này, chép một khối đối tác và điền tên, logo, các ứng dụng (địa chỉ + repo). Trang chủ và trang này tự cập nhật sau khi lưu.
+    <br><b>Lưu ý:</b> trang này là trang tĩnh, ai có đường dẫn đều mở được. Nên khóa bằng Cloudflare Access (miễn phí) nếu cần.
+  </div>
+</main>
+
+<script src="partners.js"></script>
+<script>
+const P = window.FEASTACK_PARTNERS || [];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials = n => n.split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase();
+const host = u => { try { return new URL(u).host } catch { return "" } };
+
+const apps = P.flatMap(p => p.apps);
+const repos = new Set(apps.map(a => a.repo).filter(Boolean));
+document.getElementById("kpis").innerHTML = [
+  [P.length, "Đối tác"],
+  [apps.length, "Ứng dụng đã triển khai"],
+  [apps.filter(a => a.url).length, "Đang chạy trên tên miền"],
+  [repos.size, "Repo GitHub"]
+].map(([v,l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
+
+document.getElementById("list").innerHTML = P.map(p => `
+  <section class="partner">
+    <div class="p-head">
+      <div class="p-logo" style="background:${esc(p.color)}">${p.logo ? `<img src="${esc(p.logo)}" alt="">` : initials(p.name)}</div>
+      <div><h2>${esc(p.name)}</h2><p>${esc(p.location)}</p></div>
+      <span class="badge">${esc(p.status || "Đang sử dụng")}</span>
+    </div>
+    <table>
+      <thead><tr><th>Ứng dụng</th><th>Địa chỉ</th><th>Nơi chạy</th><th>Liên kết</th></tr></thead>
+      <tbody>${p.apps.map(a => `
+        <tr>
+          <td><div class="app">${a.icon || ""} ${esc(a.name)}</div><div class="note">${esc(a.note)}</div></td>
+          <td>${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(host(a.url))}</a>` : `<span class="note">Chưa gắn tên miền</span>`}</td>
+          <td class="note">${esc(a.hosting)}</td>
+          <td>
+            ${a.url ? `<a class="btn open" href="${esc(a.url)}" target="_blank" rel="noopener">Mở ứng dụng</a>` : `<span class="btn off">Chưa mở</span>`}
+            ${a.repo ? `<a class="btn gh" href="https://github.com/${esc(a.repo)}" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn ghost" href="https://github.com/${esc(a.repo)}/commits" target="_blank" rel="noopener">Lịch sử</a>
+            ${/GitHub Pages/.test(a.hosting) ? `<a class="btn ghost" href="https://github.com/${esc(a.repo)}/settings/pages" target="_blank" rel="noopener">Cài đặt Pages</a>` : ""}` : ""}
+          </td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+  </section>`).join("");
+</script>
+</body>
+</html>
