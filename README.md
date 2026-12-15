@@ -17,4 +17,4 @@ Trang chủ công ty Feastack (nhà phát triển & phân phối phần mềm qu
 | Đối tác | Ứng dụng | Địa chỉ | Repo |
 |---|---|---|---|
 | Túc Tắc Tea Gò Dầu | Quản lý kho | https://khohangtuctactea.feastack.com | Edward-05/tuctactea-khohang |
-| Túc Tắc Tea Gò Dầu | Chấm công | (chưa gắn tên miền) | Edward-05/cham-cong-tuc-tac |
+| Túc Tắc Tea Gò Dầu | Chấm công | https://chamcongtuctactea.feastack.com | Edward-05/cham-cong-tuc-tac |

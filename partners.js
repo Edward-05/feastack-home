@@ -23,9 +23,9 @@ window.FEASTACK_PARTNERS = [
       {
         name: "Chấm công",
         icon: "🕒",
-        url: "",               // TODO: địa chỉ xem từ xa (Cloudflare Tunnel), ví dụ https://chamcongtuctactea.feastack.com
+        url: "https://chamcongtuctactea.feastack.com",
         repo: "Edward-05/cham-cong-tuc-tac",
-        hosting: "Máy Mac tại quán (Node.js), xem từ xa qua Cloudflare Tunnel",
+        hosting: "Máy Mac tại quán (Node.js), Cloudflare Tunnel tuctac-chamcong",
         note: "Nhân viên chỉ chấm được bằng Wi‑Fi quán. Chủ xem từ xa qua cổng 3100."
       }
     ]
