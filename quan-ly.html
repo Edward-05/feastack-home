@@ -88,7 +88,7 @@ document.getElementById("list").innerHTML = P.map(p => `
   <section class="partner">
     <div class="p-head">
       <div class="p-logo" style="background:${esc(p.color)}">${p.logo ? `<img src="${esc(p.logo)}" alt="">` : initials(p.name)}</div>
-      <div><h2>${esc(p.name)}</h2><p>${esc(p.location)}</p></div>
+      <div><h2>${esc(p.name)}</h2><p>${esc(p.location)}${p.home ? ` · Trang chủ: <a href="${esc(p.home)}" target="_blank" rel="noopener">${esc(host(p.home))}</a>` : ""}${p.homeRepo ? ` · <a href="https://github.com/${esc(p.homeRepo)}" target="_blank" rel="noopener">repo trang chủ</a>` : ""}</p></div>
       <span class="badge">${esc(p.status || "Đang sử dụng")}</span>
     </div>
     <table>

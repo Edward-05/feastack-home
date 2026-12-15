@@ -61,6 +61,9 @@
   .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
   .tag{font-size:12px;background:#f3efe6;color:#5b4a2b;padding:3px 10px;border-radius:999px}
   .p-apps{display:grid;gap:8px;width:100%;margin-top:auto}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+  .tag{font-size:12px;background:#f3efe6;color:#5b4a2b;padding:3px 10px;border-radius:999px}
+  .p-card .p-app{margin-top:auto;width:100%}
   .p-app{display:block;padding:10px 12px;border-radius:10px;background:#fdecea;color:#a3302a;font-weight:700;font-size:14px}
   .p-app:hover{background:#f9d6d2}
   .p-app.off{background:#f1eee8;color:#9a9284;font-weight:600}
@@ -124,7 +127,7 @@
     <div class="p-head">
       <div>
         <h2>Đối tác sử dụng phần mềm</h2>
-        <p class="sub" style="margin-bottom:0">Chọn cửa hàng của bạn để mở trang chấm công và quản lý kho.</p>
+        <p class="sub" style="margin-bottom:0">Chọn cửa hàng của bạn để vào trang riêng, gồm chấm công và kho hàng.</p>
       </div>
       <input class="search" id="search" type="search" placeholder="Tìm đối tác…" aria-label="Tìm đối tác">
     </div>
@@ -150,14 +153,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 function render(q = ""){
   const list = PARTNERS.filter(p => (p.name + " " + p.location).toLowerCase().includes(q.toLowerCase()));
   grid.innerHTML = list.map(p => `
-    <div class="p-card">
+    <a class="p-card" href="${esc(p.home || (p.apps[0] && p.apps[0].url) || "#")}" target="_blank" rel="noopener">
       <div class="p-logo" style="background:${esc(p.color)}">${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)}">` : initials(p.name)}</div>
       <div class="p-name">${esc(p.name)}</div>
       <div class="p-loc">${esc(p.location)}</div>
-      <div class="p-apps">${p.apps.map(a => a.url
-        ? `<a class="p-app" href="${esc(a.url)}" target="_blank" rel="noopener">${a.icon} ${esc(a.name)} →</a>`
-        : `<span class="p-app off" title="Sắp mở">${a.icon} ${esc(a.name)} · sắp mở</span>`).join("")}</div>
-    </div>`).join("") + (q ? "" : `
+      <div class="tags">${p.apps.map(a => `<span class="tag">${a.icon} ${esc(a.name)}</span>`).join("")}</div>
+      <span class="p-app">Vào trang đối tác →</span>
+    </a>`).join("") + (q ? "" : `
     <a class="p-card soon" href="#lien-he">
       <div class="p-logo">+</div>
       <div class="p-name">Đối tác tiếp theo</div>
