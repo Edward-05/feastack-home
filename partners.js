@@ -8,8 +8,8 @@ window.FEASTACK_PARTNERS = [
     id: "tuctactea-godau",
     name: "Túc Tắc Tea Gò Dầu",
     location: "61 Gò Dầu, Tân Phú, TP. HCM",
-    color: "#0b5c4d",
-    logo: "logos/tuctactea.png", // để trống sẽ hiện chữ viết tắt
+    color: "#c43c34",
+    logo: "logos/feastack.svg", // mọi đối tác dùng logo F của Feastack
     home: "https://tuctacteagodau.feastack.com", // trang chủ riêng của đối tác
     homeRepo: "Edward-05/tuctacteagodau",
     status: "Đang sử dụng",
