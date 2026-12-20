@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Partners · Feastack</title>
+<title>Feastack × MangoCraft · Collaboration</title>
 <link rel="icon" href="logos/feastack.svg">
 <meta name="description" content="Feastack partners: MangoCraft, a motion design and video production studio for businesses across Southeast Asia.">
 <meta name="theme-color" content="#0a0a0c">
 <meta property="og:title" content="Feastack × MangoCraft">
-<meta property="og:description" content="Software, brand and motion for modern businesses.">
+<meta property="og:description" content="Collaboration: Feastack software and MangoCraft motion &amp; video.">
 <meta property="og:image" content="https://feastack.com/assets/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,13 +40,28 @@
   .tg-i:last-child{border-right:0;margin-right:0}
   .tg-i b{display:block;font-family:var(--cond);font-weight:300;text-transform:uppercase;font-size:40px;line-height:1;margin-bottom:12px}
   .tg-i p{color:var(--muted)}
+  .chan{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .chan>*{min-width:0}
+  .ch{border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--stroke)}
+  .ch-f{background:radial-gradient(90% 70% at 100% 0%,rgba(229,72,61,.28),transparent 60%),#111114}
+  .ch-m{background:radial-gradient(90% 70% at 100% 0%,rgba(255,170,60,.3),transparent 60%),linear-gradient(160deg,#0b1a33,#07101f)}
+  .ch-hd{display:flex;gap:14px;align-items:center}
+  .ch-hd img,.mono-mark{width:52px;height:52px;border-radius:14px;flex:none}
+  .mono-mark{display:grid;place-items:center;background:linear-gradient(135deg,#ffb062,#f07a2b);color:#0b1a33;font-family:var(--cond);font-weight:400;font-size:30px}
+  .ch-hd b{display:block;font-size:22px;font-weight:600}
+  .ch-hd small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .ch p{color:#cfcfd6}
+  .ch .ticks{margin:0 0 8px}
+  .ch-m .ticks li::before{background:#ffb062}
+  .ch .btn{align-self:flex-start;margin-top:auto}
+  .btn-orange{background:#ffb062;color:#0b1a33;box-shadow:0 14px 34px rgba(255,176,98,.3)}
   .cta-band{border-radius:28px;padding:64px 56px;color:#fff;background:radial-gradient(120% 90% at 85% 10%,rgba(255,170,60,.5),transparent 50%),radial-gradient(90% 80% at 10% 100%,rgba(229,72,61,.35),transparent 55%),linear-gradient(160deg,#0b1a33,#07101f);
     display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
   .cta-band .big{font-size:clamp(44px,6vw,86px);margin:18px 0 0}
   .cta-band .ctas{display:flex;gap:12px;flex-wrap:wrap}
   .cta-band .btn-line{color:#fff}
-  @media (max-width:1000px){.split{grid-template-columns:1fr;gap:36px}.stages{grid-template-columns:1fr}.together{grid-template-columns:1fr}.tg-i{border-right:0;margin-right:0;border-bottom:1px solid var(--stroke);padding:24px 0}}
-  @media (max-width:760px){.p-hero{padding:120px 0 70px}.cta-band{padding:40px 24px}.cats li{font-size:17px}.p-hero .ctas .btn,.cta-band .ctas .btn{width:100%}}
+  @media (max-width:1000px){.chan{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:36px}.stages{grid-template-columns:1fr}.together{grid-template-columns:1fr}.tg-i{border-right:0;margin-right:0;border-bottom:1px solid var(--stroke);padding:24px 0}}
+  @media (max-width:760px){.ch{padding:24px}.ch .btn{align-self:stretch}.p-hero{padding:120px 0 70px}.cta-band{padding:40px 24px}.cats li{font-size:17px}.p-hero .ctas .btn,.cta-band .ctas .btn{width:100%}}
   .split>*,.stages>*,.together>*{min-width:0}
 </style>
 </head>
@@ -70,14 +85,13 @@
 
 <header class="p-hero">
   <div class="wrap">
-    <span class="badge" data-i18n="h.badge">Creative partner · Bangkok</span>
-    <h1 class="big" data-i18n-html="h.t">Turning ideas<br>into motion.</h1>
-    <p class="lead" data-i18n="h.d">MangoCraft is a motion graphics and video production studio in Bangkok. They create explainer videos, brand content and commercials for startups, agencies and companies across Thailand and Southeast Asia, and they are Feastack's partner for design and motion.</p>
+    <span class="badge" data-i18n="h.badge">Collaboration · Feastack × MangoCraft</span>
+    <h1 class="big" data-i18n-html="h.t">Feastack<br>× MangoCraft.</h1>
+    <p class="lead" data-i18n="h.d">A collaboration between two specialists. Feastack builds the software that runs your business. MangoCraft, a motion design and video studio in Bangkok, makes the videos that tell your story. Each team has its own services and its own contact channel, shown below.</p>
     <div class="ctas">
-      <a class="btn btn-red" href="https://mango-craft.com" target="_blank" rel="noopener"><span data-i18n="h.b1">Visit mango-craft.com</span> <span class="arrow">↗</span></a>
-      <a class="btn btn-line" href="#cung-nhau"><span data-i18n="h.b2">What we do together</span> <span class="arrow">→</span></a>
+      <a class="btn btn-red" href="#lien-he-kenh"><span data-i18n="h.b1">Which team should I contact?</span> <span class="arrow">→</span></a>
     </div>
-    <div class="lock" aria-hidden="true"><span>Feastack</span><i>×</i><span>MangoCraft</span></div>
+    
   </div>
 </header>
 
@@ -114,16 +128,38 @@
   </div>
 </section>
 
-<section class="dark pad" id="cung-nhau">
+<section class="dark pad" id="lien-he-kenh">
   <div class="wrap">
     <div class="reveal">
-      <div class="label">03 — <span data-i18n="t.k">Together</span></div>
-      <h2 class="big" style="font-size:clamp(46px,7vw,104px);margin:22px 0 48px" data-i18n="t.t">One partner for software and story.</h2>
+      <div class="label">03 — <span data-i18n="t.k">Who to contact</span></div>
+      <h2 class="big" style="font-size:clamp(46px,7vw,104px);margin:22px 0 18px" data-i18n="t.t">Two teams. Two channels.</h2>
+      <p class="lead" style="margin-bottom:44px" data-i18n="t.d">Pick the team that matches what you need. Each one quotes, delivers and supports its own services.</p>
     </div>
-    <div class="together reveal">
-      <div class="tg-i"><b data-i18n="t1.t">Operate</b><p data-i18n="t1.d">Feastack runs attendance, HRM, inventory and automatic reports for your business.</p></div>
-      <div class="tg-i"><b data-i18n="t2.t">Brand</b><p data-i18n="t2.d">Logo, colors, menus and visuals designed to match how your business looks and feels.</p></div>
-      <div class="tg-i"><b data-i18n="t3.t">Move</b><p data-i18n="t3.d">MangoCraft turns your brand into videos, reels and ads that people remember.</p></div>
+    <div class="chan reveal">
+      <div class="ch ch-f">
+        <div class="ch-hd"><img src="logos/feastack.svg" alt=""><div><b>Feastack</b><small data-i18n="cf.r">Software &amp; brand identity</small></div></div>
+        <p data-i18n="cf.d">Contact Feastack for anything that runs your daily operations.</p>
+        <ul class="ticks">
+          <li data-i18n="cf.1">Attendance and HRM</li>
+          <li data-i18n="cf.2">Inventory management</li>
+          <li data-i18n="cf.3">Automatic reports and owner dashboard</li>
+          <li data-i18n="cf.4">Website and your own domain</li>
+          <li data-i18n="cf.5">Logo, brand identity and menu design</li>
+        </ul>
+        <a class="btn btn-red" href="index.html#lien-he"><span data-i18n="cf.b">Contact Feastack</span> <span class="arrow">→</span></a>
+      </div>
+      <div class="ch ch-m">
+        <div class="ch-hd"><span class="mono-mark">M</span><div><b>MangoCraft</b><small data-i18n="cm.r">Motion design &amp; video production</small></div></div>
+        <p data-i18n="cm.d">Contact MangoCraft for anything that moves on screen.</p>
+        <ul class="ticks">
+          <li data-i18n="cm.1">Explainer and brand story videos</li>
+          <li data-i18n="cm.2">Motion graphics and animation</li>
+          <li data-i18n="cm.3">Commercials and advertising</li>
+          <li data-i18n="cm.4">Shorts and reels for social media</li>
+          <li data-i18n="cm.5">Visual effects (VFX)</li>
+        </ul>
+        <a class="btn btn-orange" href="https://mango-craft.com/Contact.html" target="_blank" rel="noopener"><span data-i18n="cm.b">Contact MangoCraft</span> <span class="arrow">↗</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -133,7 +169,7 @@
     <div class="cta-band reveal">
       <div>
         <div class="label" style="color:rgba(255,255,255,.7)">04 — <span data-i18n="x.k">Start a project</span></div>
-        <h2 class="big" data-i18n-html="x.t">Let's tell<br>your story.</h2>
+        <h2 class="big" data-i18n-html="x.t">Software or story?<br>Start with the right team.</h2>
       </div>
       <div class="ctas">
         <a class="btn btn-red" href="index.html#lien-he"><span data-i18n="x.b1">Talk to Feastack</span> <span class="arrow">→</span></a>
@@ -160,24 +196,23 @@
 document.documentElement.classList.add("js");
 const VI = {
   "nav.svc":"Dịch vụ","nav.proc":"Quy trình","nav.faq":"Hỏi đáp","nav.partners":"Đối tác","nav.cta":"Đăng ký tư vấn",
-  "h.badge":"Đối tác sáng tạo · Bangkok","h.t":"Biến ý tưởng<br>thành chuyển động.",
-  "h.d":"MangoCraft là studio motion graphics và sản xuất video tại Bangkok. Họ thực hiện video giới thiệu, nội dung thương hiệu và quảng cáo cho startup, agency và doanh nghiệp khắp Thái Lan và Đông Nam Á, đồng thời là đối tác thiết kế và chuyển động của Feastack.",
-  "h.b1":"Ghé thăm mango-craft.com","h.b2":"Chúng tôi cùng làm gì",
+  "h.badge":"Hợp tác · Feastack × MangoCraft","h.t":"Feastack<br>× MangoCraft.",
+  "h.d":"Sự hợp tác giữa hai đơn vị chuyên môn. Feastack làm phần mềm vận hành doanh nghiệp. MangoCraft, studio motion và sản xuất video tại Bangkok, làm video kể câu chuyện thương hiệu. Mỗi bên có dịch vụ và kênh liên hệ riêng, xem bên dưới.",
+  "h.b1":"Tôi nên liên hệ bên nào?",
   "c.k":"Sản phẩm","c.t":"Video cho<br>mọi ngành nghề.","c.d":"Từ một đoạn reel 15 giây đến một video quảng cáo hoàn chỉnh, MangoCraft kể câu chuyện hợp với thương hiệu và khách hàng của bạn.",
   "c1":"Video giới thiệu (explainer)","c2":"Hoạt hình giáo dục","c3":"Quảng cáo hoạt hình","c4":"Hoạt hình câu chuyện thương hiệu","c5":"TVC và video quảng cáo","c6":"Shorts và reels","c7":"Hoạt hình và hiệu ứng hình ảnh (VFX)",
   "s.k":"Cách làm việc","s.t":"Từ ý tưởng đến thành phẩm.",
   "s1.t":"Tiền kỳ","s1.d":"Lên kế hoạch, ý tưởng, kịch bản, ngân sách và lịch quay, để mỗi khung hình đều có mục đích trước khi bấm máy.",
   "s2.t":"Sản xuất","s2.d":"Quay phim, đạo diễn và dựng hoạt hình, đưa ý tưởng lên màn hình.",
   "s3.t":"Hậu kỳ","s3.d":"Dựng phim, âm thanh, chỉnh màu và hiệu ứng, chỉnh sửa đến khi thật hoàn hảo.",
-  "t.k":"Cùng nhau","t.t":"Một đối tác cho phần mềm và câu chuyện.",
-  "t1.t":"Vận hành","t1.d":"Feastack lo chấm công, nhân sự, kho hàng và báo cáo tự động cho doanh nghiệp.",
-  "t2.t":"Thương hiệu","t2.d":"Logo, màu sắc, menu và hình ảnh được thiết kế đúng tinh thần doanh nghiệp của bạn.",
-  "t3.t":"Chuyển động","t3.d":"MangoCraft biến thương hiệu thành video, reels và quảng cáo khiến khách hàng nhớ mãi.",
-  "x.k":"Bắt đầu dự án","x.t":"Cùng kể<br>câu chuyện của bạn.","x.b1":"Liên hệ Feastack","x.b2":"Liên hệ MangoCraft",
+  "t.k":"Liên hệ ai","t.t":"Hai đơn vị. Hai kênh liên hệ.","t.d":"Chọn bên phù hợp với nhu cầu của bạn. Mỗi bên tự báo giá, thực hiện và hỗ trợ dịch vụ của mình.",
+  "cf.r":"Phần mềm & nhận diện thương hiệu","cf.d":"Liên hệ Feastack cho mọi thứ giúp vận hành doanh nghiệp hằng ngày.","cf.1":"Chấm công và quản trị nhân sự (HRM)","cf.2":"Quản lý kho","cf.3":"Báo cáo tự động và dashboard cho chủ","cf.4":"Website và tên miền riêng","cf.5":"Logo, bộ nhận diện và thiết kế menu","cf.b":"Liên hệ Feastack",
+  "cm.r":"Motion design & sản xuất video","cm.d":"Liên hệ MangoCraft cho mọi thứ chuyển động trên màn hình.","cm.1":"Video giới thiệu và câu chuyện thương hiệu","cm.2":"Motion graphics và hoạt hình","cm.3":"TVC và video quảng cáo","cm.4":"Shorts và reels cho mạng xã hội","cm.5":"Hiệu ứng hình ảnh (VFX)","cm.b":"Liên hệ MangoCraft",
+  "x.k":"Bắt đầu dự án","x.t":"Phần mềm hay câu chuyện?<br>Bắt đầu đúng đơn vị.","x.b1":"Liên hệ Feastack","x.b2":"Liên hệ MangoCraft",
   "ft.d":"Phần mềm quản lý, quản trị nhân sự (HRM) và thiết kế cho mọi doanh nghiệp.","ft.s":"Dịch vụ","ft.p":"Đối tác","ft.g":"Bắt đầu",
-  "title":"Đối tác · Feastack"
+  "title":"Feastack × MangoCraft · Hợp tác"
 };
-const EN = {title:"Partners · Feastack"};
+const EN = {title:"Feastack × MangoCraft · Collaboration"};
 document.querySelectorAll("[data-i18n]").forEach(el => EN[el.dataset.i18n] ??= el.textContent);
 document.querySelectorAll("[data-i18n-html]").forEach(el => EN[el.dataset.i18nHtml] ??= el.innerHTML);
 let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("feastack.lang") || "en";
