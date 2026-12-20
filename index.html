@@ -270,6 +270,14 @@
     .hero-art{margin-top:-12vw;justify-self:center;max-width:560px;width:100%;margin-right:0}
     .svc-grid,.soon-grid,.why-grid,.faq-grid,.c-grid{grid-template-columns:1fr;gap:36px}
     .svc-left{position:static}
+    .svc-right{display:none}
+    .tab{scroll-margin-top:80px}
+    .tab::after{content:"+";margin-left:auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--stroke);display:grid;place-items:center;font-size:15px;color:#cfcfd6;transition:transform .3s,background .3s,border-color .3s;flex:none}
+    .tab.on::after{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+    .tabs .panel{padding:6px 0 30px;border-bottom:1px solid var(--stroke)}
+    .tabs .panel .vis{aspect-ratio:auto;min-height:300px;padding:20px}
+    .tabs .panel .tag{display:none}
+    .tabs .panel h3{margin-top:22px;font-size:24px}
     .steps{grid-template-columns:1fr 1fr}
     .step:nth-child(2){border-right:0;margin-right:0}
     .f-top{grid-template-columns:1fr 1fr}
@@ -698,12 +706,27 @@ document.getElementById("partnerCount").textContent = PARTNER_COUNT;
 document.querySelector('.count[data-to="1"]').dataset.to = PARTNER_COUNT;
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-/* Service tabs */
+/* Service tabs: side panel on desktop, accordion on phones */
 const tabs = [...document.querySelectorAll(".tab")], panels = [...document.querySelectorAll(".panel")];
-tabs.forEach((b,i) => b.addEventListener("click", () => {
-  tabs.forEach((x,j) => x.classList.toggle("on", i===j)); panels.forEach((x,j) => x.classList.toggle("on", i===j));
-  if (innerWidth < 1000) panels[i].scrollIntoView({behavior:"smooth", block:"start"});
-}));
+const svcRight = document.querySelector(".svc-right"), mq = matchMedia("(max-width:1000px)");
+function placePanels(){
+  panels.forEach((p,i) => mq.matches ? tabs[i].after(p) : svcRight.appendChild(p));
+  if (!mq.matches && !panels.some(p => p.classList.contains("on"))){ tabs[0].classList.add("on"); panels[0].classList.add("on"); }
+}
+mq.addEventListener ? mq.addEventListener("change", placePanels) : mq.addListener(placePanels);
+placePanels();
+tabs.forEach((b,i) => {
+  b.setAttribute("aria-expanded", b.classList.contains("on"));
+  b.addEventListener("click", () => {
+    const open = mq.matches && b.classList.contains("on") ? -1 : i;   // tap an open item on phones to close it
+    tabs.forEach((x,j) => { x.classList.toggle("on", j===open); x.setAttribute("aria-expanded", j===open); });
+    panels.forEach((x,j) => x.classList.toggle("on", j===open));
+    if (mq.matches && open >= 0){
+      const top = b.getBoundingClientRect().top;
+      if (top < 70) b.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  });
+});
 
 /* FAQ */
 document.querySelectorAll(".q button").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
