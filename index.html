@@ -28,6 +28,7 @@
   html{-webkit-text-size-adjust:100%;background:var(--black)}
   body{font-family:var(--body);background:var(--black);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
+  .nw{white-space:nowrap}
   h1,h2,h3,h4,h5,.big,.label,.p-name,.gauge .v span,.hero-meta span,.f-top p{text-wrap:balance}
   p,li,.lead,.x,.q button span{text-wrap:pretty}
   img,video{display:block;max-width:100%}
@@ -278,7 +279,7 @@
     .wordmark{font-size:25.5vw}
     .hero-art{margin-top:-16vw;justify-self:stretch;max-width:none;width:112%;margin-left:-6%}
     .hero-copy{padding-top:28px}
-    .hero h1{font-size:34px}
+    .hero h1{font-size:clamp(26px,8.4vw,34px)}
     .hero .ctas .btn{flex:1;justify-content:center}
     .hero-meta{gap:26px}
     .hero-meta b{font-size:32px}
@@ -328,7 +329,7 @@
     <div>
     <div class="hero-copy">
         <div class="label"><b>●</b> <span data-i18n="hero.k">Management software &amp; HRM · Vietnam</span></div>
-        <h1 data-i18n-html="hero.t">Intelligent operations.<br><em>Automated data, effortless management.</em></h1>
+        <h1 data-i18n-html="hero.t"><span class="nw">Intelligent operations.</span><br><em><span class="nw">Automated data,</span> <span class="nw">effortless management.</span></em></h1>
         <p class="lead" data-i18n="hero.d">Management and HRM software for the digital age. Attendance, inventory and sales flow into automatic reports, so you manage faster and with less effort, without a single handwritten line.</p>
         <div class="ctas">
           <a class="btn btn-red" href="#lien-he"><span data-i18n="hero.b1">Get a free consultation</span> <span class="arrow">→</span></a>
@@ -600,7 +601,7 @@ document.documentElement.classList.add("js");
 const VI = {
   "nav.svc":"Dịch vụ","nav.proc":"Quy trình","nav.partners":"Đối tác","nav.faq":"Hỏi đáp","nav.cta":"Đăng ký tư vấn",
   "hero.k":"Phần mềm quản lý & nhân sự · Việt Nam",
-  "hero.t":"Vận hành thông minh,<br><em>dữ liệu tự động, quản lý nhẹ nhàng.</em>",
+  "hero.t":"<span class=\"nw\">Vận hành thông minh,</span><br><em><span class=\"nw\">dữ liệu tự động,</span> <span class=\"nw\">quản lý nhẹ nhàng.</span></em>",
   "hero.d":"Phần mềm quản lý và nhân sự cho thời đại số. Chấm công, kho hàng và doanh thu tự động tổng hợp thành báo cáo rõ ràng, giúp bạn quản lý nhanh hơn, nhẹ nhàng hơn, không cần một dòng ghi tay.",
   "hero.b1":"Đăng ký tư vấn miễn phí","hero.b2":"Xem dịch vụ",
   "meta.p":"Cửa hàng đối tác","meta.s":"Dịch vụ đang chạy","meta.a":"Truy cập trên điện thoại",
