@@ -78,8 +78,6 @@
   .wm-box{position:relative}
   .wordmark{text-align:center;font-family:var(--cond);font-weight:200;text-transform:uppercase;
     font-size:clamp(90px,21.5vw,330px);line-height:.8;letter-spacing:-.01em;color:#f2efe9;white-space:nowrap;user-select:none;pointer-events:none;padding-top:.06em}
-  .redline{position:absolute;left:0;right:0;height:1px;background:var(--red);top:48%;box-shadow:0 0 12px rgba(229,72,61,.8);transform-origin:left;animation:draw 1.6s .2s cubic-bezier(.7,0,.2,1) both}
-  @keyframes draw{from{transform:scaleX(0)}}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:end}
   .hero-art{position:relative;z-index:3;margin-top:calc(clamp(90px,21.5vw,330px) * -.85);width:118%;max-width:660px;justify-self:end;align-self:start;aspect-ratio:1;margin-right:-8%}
   .hero-art .glow{position:absolute;inset:4% -6% 0;opacity:.62;
@@ -325,7 +323,7 @@
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <div class="wm-box" aria-hidden="true"><div class="wordmark">Feastack</div><div class="redline"></div></div>
+  <div class="wm-box" aria-hidden="true"><div class="wordmark">Feastack</div></div>
   <div class="wrap hero-grid">
     <div>
     <div class="hero-copy">
