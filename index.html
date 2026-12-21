@@ -305,6 +305,7 @@
         <div class="f"><label for="ft" data-i18n="f4">Store type</label><select id="ft" name="type">
           <option data-i18n="o1">Café / tea shop</option><option data-i18n="o2">Restaurant</option><option data-i18n="o3">Retail shop</option><option data-i18n="o5">Spa / services</option><option data-i18n="o6">Office / company</option><option data-i18n="o4">Other</option></select></div>
         <div class="f full"><label for="fm" data-i18n="f5">What do you need?</label><textarea id="fm" name="msg" data-i18n-ph="f5p" placeholder="Attendance, inventory, a website..."></textarea></div>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
         <button class="btn btn-red" type="submit"><span data-i18n="f6">Send request</span> <span class="arrow">→</span></button>
         <div class="note" id="note" aria-live="polite"></div>
       </form>
@@ -379,14 +380,14 @@ const VI = {
   "f1":"Họ tên","f1p":"Nguyễn Văn A","f2":"Điện thoại / Zalo","f3":"Tên cửa hàng","f3p":"Tên quán của bạn","f4":"Loại hình","o1":"Cà phê / trà sữa","o2":"Nhà hàng","o3":"Cửa hàng bán lẻ","o5":"Spa / dịch vụ","o6":"Văn phòng / công ty","o4":"Khác",
   "f5":"Bạn cần gì?","f5p":"Chấm công, quản lý kho, website...","f6":"Gửi yêu cầu",
   "ft.d":"Phần mềm quản lý, quản trị nhân sự (HRM) và thiết kế cho mọi doanh nghiệp.","ft.s":"Dịch vụ","ft.c":"Công ty","ft.g":"Bắt đầu",
-    "sent":"Cảm ơn bạn! Feastack sẽ liên hệ sớm.","need":"Vui lòng nhập họ tên và số điện thoại.","nochan":"Kênh nhận đăng ký đang được thiết lập. Vui lòng quay lại sau ít hôm.",
+    "sent":"Cảm ơn bạn! Feastack sẽ liên hệ sớm.","need":"Vui lòng nhập họ tên và số điện thoại.","nochan":"Kênh nhận đăng ký đang được thiết lập. Vui lòng quay lại sau ít hôm.","sending":"Đang gửi...","fail":"Gửi chưa được. Vui lòng thử lại sau ít phút.",
   "title":"Feastack · Phần mềm quản lý cửa hàng"
 };
-const EN_EXTRA = {"sent":"Thank you! Feastack will contact you soon.","need":"Please enter your name and phone number.","nochan":"Our request inbox is being set up. Please check back in a few days.","title":"Feastack · Store management software"};
+const EN_EXTRA = {"sent":"Thank you! Feastack will contact you soon.","need":"Please enter your name and phone number.","nochan":"Our request inbox is being set up. Please check back in a few days.","sending":"Sending...","fail":"Could not send. Please try again in a few minutes.","title":"Feastack · Store management software"};
 const APP_EN = {"Quản lý kho":"Inventory","Chấm công":"Attendance"};
 
-/* Contact channel: set an email to receive requests (opens the visitor's mail app). */
-const CONTACT = { email: "" };
+/* Contact channel: Web3Forms access key (public-safe; the inbox address stays private at web3forms.com). */
+const CONTACT = { web3formsKey: "" };
 
 /* i18n: English is the text in the page; VI overrides */
 const EN = {};
@@ -481,14 +482,23 @@ document.querySelectorAll("video").forEach(v => {
 });
 
 /* Contact form */
-document.getElementById("form").addEventListener("submit", e => {
+document.getElementById("form").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = e.target, note = document.getElementById("note");
+  const f = e.target, note = document.getElementById("note"), btn = f.querySelector("button[type=submit]");
+  if (f.botcheck && f.botcheck.checked) return;
   if (!f.name.value.trim() || !f.phone.value.trim()){ note.textContent = t("need"); return; }
-  if (!CONTACT.email){ note.textContent = t("nochan"); return; }
-  const body = `Name: ${f.name.value}\nPhone/Zalo: ${f.phone.value}\nStore: ${f.store.value}\nType: ${f.type.value}\n\n${f.msg.value}`;
-  location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Feastack consultation: " + (f.store.value || f.name.value))}&body=${encodeURIComponent(body)}`;
-  note.textContent = t("sent");
+  if (!CONTACT.web3formsKey){ note.textContent = t("nochan"); return; }
+  btn.disabled = true; note.textContent = t("sending");
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
+      body: JSON.stringify({access_key: CONTACT.web3formsKey, subject: "Feastack: yêu cầu tư vấn mới – " + (f.store.value || f.name.value),
+        from_name: "Feastack.com", "Họ tên": f.name.value, "Điện thoại / Zalo": f.phone.value, "Cửa hàng / công ty": f.store.value,
+        "Loại hình": f.type.value, "Nhu cầu": f.msg.value, "Ngôn ngữ trang": document.documentElement.lang})});
+    const j = await r.json().catch(()=>({}));
+    if (!r.ok || !j.success) throw new Error(j.message || r.status);
+    f.reset(); note.textContent = t("sent");
+  } catch (err) { note.textContent = t("fail"); }
+  finally { btn.disabled = false; }
 });
 
 applyLang();
